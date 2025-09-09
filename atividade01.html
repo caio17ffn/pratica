@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif; color: rgb(255, 255, 255);
+      margin: 30px;
+      background-color: black;
+    }
+    .atividade {
+        
+      margin-bottom: 40px;
+    }
+    button {
+      margin-top: 10px;
+      background-color: aqua;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Atividade 1: Saudação -->
+  <div class="atividade">
+    <h2>1. Saudação</h2>
+    <button onclick="saudacao()">Digite seu nome</button>
+    <p id="mensagem-saudacao"></p>
+  </div>
+
+  <!-- Atividade 2: Contador de Cliques -->
+  <div class="atividade">
+    <h2>2. Contador de Cliques</h2>
+    <button onclick="contarCliques()">Clique aqui</button>
+    <p id="contador">Você clicou 0 vezes.</p>
+  </div>
+
+  <!-- Atividade 3: Verificação de Maioridade -->
+  <div class="atividade">
+    <h2>3. Verificação de Maioridade</h2>
+    <button onclick="verificarIdade()">Informe sua idade</button>
+    <p id="mensagem-idade"></p>
+  </div>
+
+  <script>
+    // Atividade 1: Saudação
+    function saudacao() {
+      const nome = prompt("Digite seu nome:");
+      if (nome) {
+        document.getElementById("mensagem-saudacao").textContent = `Olá, ${nome}! Seja bem-vindo(a) ao nosso site.`;
+      }
+    }
+
+    // Atividade 2: Contador de Cliques
+    let cliques = 0;
+    function contarCliques() {
+      cliques++;
+      document.getElementById("contador").textContent = `Você clicou ${cliques} vezes.`;
+    }
+
+    // Atividade 3: Verificação de Maioridade
+    function verificarIdade() {
+      const idade = prompt("Digite sua idade:");
+      if (idade !== null && idade !== "") {
+        const idadeNum = parseInt(idade);
+        if (!isNaN(idadeNum)) {
+          const mensagem = idadeNum >= 18 ? "Você é maior de idade." : "Você é menor de idade.";
+          document.getElementById("mensagem-idade").textContent = mensagem;
+        } else {
+          document.getElementById("mensagem-idade").textContent = "Por favor, digite uma idade válida.";
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
